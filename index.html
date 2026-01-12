@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan 2026 Trip Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body> <!-- Class added by JS -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🇯🇵 Japan 2026</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="compare.html">Compare</a></li>
+                    <li class="nav-item"><a class="nav-link" href="itinerary.html">Itinerary</a></li>
+                    <li class="nav-item"><a class="nav-link" href="costs.html">Est. Costs</a></li>
+                </ul>
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" />
+                        <div class="slider round"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="hero-section text-center mb-5">
+            <h1 class="display-3 fw-bold">Japan 2026</h1>
+            <h2 id="countdown-timer" class="display-6 mt-3">Loading countdown...</h2>
+        </div>
+
+        <div class="row text-center mb-5">
+            <div class="col-md-10 mx-auto">
+                <div class="card p-4">
+                    <h3 class="mb-3">The Route</h3>
+                    <p class="lead">
+                        Osaka <i class="bi bi-arrow-right"></i>
+                        Koyasan <i class="bi bi-arrow-right"></i>
+                        Nara <i class="bi bi-arrow-right"></i>
+                        Kyoto <i class="bi bi-arrow-right"></i>
+                        Kanazawa <i class="bi bi-arrow-right"></i>
+                        Takayama <i class="bi bi-arrow-right"></i>
+                        Tokyo
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 p-4 border-start border-5 border-danger">
+                    <h4><i class="bi bi-flower1"></i> Spring Highlights</h4>
+                    <ul>
+                        <li>Cherry Blossoms at Osaka Castle</li>
+                        <li>Philosopher's Path Pink Tunnel</li>
+                        <li>Mild Weather for Walking</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 p-4 border-start border-5 border-warning">
+                    <h4><i class="bi bi-tree-fill"></i> Autumn Highlights</h4>
+                    <ul>
+                        <li>Snow Crab Feast in Kanazawa</li>
+                        <li>Night Illuminations in Kyoto</li>
+                        <li>Crisp Mountain Air in Alps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 text-muted">
+        <small>Japan 2026 Planning Dashboard</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section text-center mb-5">
+    <h1 class="display-3 fw-bold">Japan 2026</h1>
+    <h2 id="countdown-timer" class="display-6 mt-3">Loading countdown...</h2>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-10 mx-auto">
+        <div class="card p-4">
+            <h3 class="mb-3">The Route</h3>
+            <p class="lead">
+                Osaka <i class="bi bi-arrow-right"></i>
+                Koyasan <i class="bi bi-arrow-right"></i>
+                Nara <i class="bi bi-arrow-right"></i>
+                Kyoto <i class="bi bi-arrow-right"></i>
+                Kanazawa <i class="bi bi-arrow-right"></i>
+                Takayama <i class="bi bi-arrow-right"></i>
+                Tokyo
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100 p-4 border-start border-5 border-danger">
+            <h4><i class="bi bi-flower1"></i> Spring Highlights</h4>
+            <ul>
+                <li>Cherry Blossoms at Osaka Castle</li>
+                <li>Philosopher's Path Pink Tunnel</li>
+                <li>Mild Weather for Walking</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 p-4 border-start border-5 border-warning">
+            <h4><i class="bi bi-tree-fill"></i> Autumn Highlights</h4>
+            <ul>
+                <li>Snow Crab Feast in Kanazawa</li>
+                <li>Night Illuminations in Kyoto</li>
+                <li>Crisp Mountain Air in Alps</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

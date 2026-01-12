@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center mb-4">Season Showdown</h2>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 20%;">Feature</th>
+                <th scope="col" style="width: 40%; background-color: #ffb7b2; color: #333;">🌸 Spring (Sakura)</th>
+                <th scope="col" style="width: 40%; background-color: #cd5c5c;">🍁 Autumn (Momiji)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Dates</th>
+                <td>March 25 - April 7</td>
+                <td>Nov 16 - Nov 29</td>
+            </tr>
+            <tr>
+                <th scope="row">Aesthetic</th>
+                <td>Pink, White, Soft Green</td>
+                <td>Deep Red, Gold, Orange</td>
+            </tr>
+            <tr>
+                <th scope="row">Weather</th>
+                <td>Unpredictable, often rainy (10-18°C)</td>
+                <td>Crisp, Clear, Sunny (8-16°C)</td>
+            </tr>
+            <tr>
+                <th scope="row">Key Food</th>
+                <td>Sakura-flavored sweets, Seasonal Bento</td>
+                <td><strong>Snow Crab (Kano Gani)</strong>, Sake, Persimmons</td>
+            </tr>
+            <tr>
+                <th scope="row">Cost (Est.)</th>
+                <td>~$8,800</td>
+                <td>~$8,200</td>
+            </tr>
+            <tr>
+                <th scope="row">Crowds</th>
+                <td><span class="badge bg-danger">Extreme</span></td>
+                <td><span class="badge bg-warning text-dark">Heavy</span></td>
+            </tr>
+            <tr>
+                <th scope="row">Unique Vibe</th>
+                <td>Celebratory, picnics, "Hanami" parties</td>
+                <td>Contemplative, atmospheric, "Wabi-sabi"</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-header">Theme Check</div>
+            <div class="card-body">
+                <h5 class="card-title">Don't forget to toggle!</h5>
+                <p class="card-text">Use the switch in the navbar to see the site transform between the soft pinks of
+                    Spring and the deep reds of Autumn.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

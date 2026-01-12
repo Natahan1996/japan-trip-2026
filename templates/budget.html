@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center mb-3">Trip Budget Tracker</h2>
+
+<!-- Stats Section -->
+<div class="row mb-5 text-center">
+    <div class="col-6">
+        <div class="card p-3">
+            <h5 class="text-muted">Budget Cap</h5>
+            <h3 class="fw-bold" id="budget-cap-display">
+                <span class="spring-only">${{ spring_budget.cap }}</span>
+                <span class="autumn-only">${{ autumn_budget.cap }}</span>
+            </h3>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card p-3">
+            <h5 class="text-muted">Total Spent</h5>
+            <h3 class="fw-bold text-success">
+                <span class="spring-only">${{ spring_budget.spent }}</span>
+                <span class="autumn-only">${{ autumn_budget.spent }}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="mb-5">
+    <h5>Spending Progress</h5>
+    <div class="progress" style="height: 25px;">
+        <!-- Simple width calculation logic for template render roughly -->
+        <!-- Spring -->
+        <div class="spring-only progress-bar bg-info progress-bar-striped progress-bar-animated" role="progressbar"
+            style="width: {{ (spring_budget.spent / spring_budget.cap * 100)|round|int }}%;">
+            {{ (spring_budget.spent / spring_budget.cap * 100)|round|int }}%
+        </div>
+        <!-- Autumn -->
+        <div class="autumn-only progress-bar bg-warning progress-bar-striped progress-bar-animated text-dark"
+            role="progressbar" style="width: {{ (autumn_budget.spent / autumn_budget.cap * 100)|round|int }}%;">
+            {{ (autumn_budget.spent / autumn_budget.cap * 100)|round|int }}%
+        </div>
+    </div>
+</div>
+
+<!-- Add Expense Form -->
+<div class="card mb-5">
+    <div class="card-header">Add New Expense</div>
+    <div class="card-body">
+        <form id="expense-form">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <input type="date" class="form-control" name="date" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="category" placeholder="Category (e.g. Food)" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" class="form-control" name="amount" placeholder="Amount ($)" step="0.01"
+                        required>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" name="who_paid">
+                        <option value="Me">Me</option>
+                        <option value="Brother">Brother</option>
+                        <option value="Shared">Shared</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">Add</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Expense List -->
+<h4 class="mb-3">Expense Log</h4>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Who Paid</th>
+                <th class="text-end">Amount</th>
+            </tr>
+        </thead>
+        <tbody class="spring-only">
+            {% for expense in spring_budget.expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.who_paid }}</td>
+                <td class="text-end">${{ expense.amount }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center text-muted">No expenses recorded yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tbody class="autumn-only">
+            {% for expense in autumn_budget.expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.who_paid }}</td>
+                <td class="text-end">${{ expense.amount }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center text-muted">No expenses recorded yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById('expense-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        const bodyClass = document.body.classList;
+        const season = bodyClass.contains('autumn-mode') ? 'autumn' : 'spring';
+
+        const payload = {
+            season: season,
+            date: formData.get('date'),
+            category: formData.get('category'),
+            amount: formData.get('amount'),
+            who_paid: formData.get('who_paid')
+        };
+
+        fetch('/api/add_expense', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload(); // Reload to update table and progress bar
+                } else {
+                    alert('Error adding expense');
+                }
+            });
+    });
+</script>
+{% endblock %}

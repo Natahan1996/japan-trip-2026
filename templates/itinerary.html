@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2>14-Day Itinerary</h2>
+    <p class="text-muted">Viewing: <span class="spring-only">🌸 Spring Route</span><span class="autumn-only">🍁 Autumn
+            Route</span></p>
+</div>
+
+<!-- Spring Itinerary -->
+<div class="spring-only">
+    <div class="timeline">
+        {% for day in spring_itinerary %}
+        <div class="card mb-4 border-start border-4 border-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title m-0">Day {{ day.day }}: {{ day.title }}</h5>
+                    <span class="badge bg-info text-dark">{{ day.highlight }}</span>
+                </div>
+                <p class="card-text">{{ day.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Autumn Itinerary -->
+<div class="autumn-only">
+    <div class="timeline">
+        {% for day in autumn_itinerary %}
+        <div class="card mb-4 border-start border-4 border-danger">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title m-0">Day {{ day.day }}: {{ day.title }}</h5>
+                    <span class="badge bg-danger">{{ day.highlight }}</span>
+                </div>
+                <p class="card-text">{{ day.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
